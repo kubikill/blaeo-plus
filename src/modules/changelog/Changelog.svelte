@@ -1,4 +1,8 @@
 <div class="main">
+  <h3>v1.3.0 - December 4th, 2026</h3>
+  <ul>
+    <li>Releasing the beta updates onto the stable branch</li>
+  </ul>
   <h3>v1.3.0-beta.4 - November 11th, 2026</h3>
   <ul>
     <li>Optimize rendering game lists and enqueueing</li>
