@@ -1,4 +1,8 @@
 <div class="main">
+  <h3>v1.3.1 - December 22nd, 2026</h3>
+  <ul>
+    <li>Fix footer positioning issues on Firefox 162</li>
+  </ul>
   <h3>v1.3.0 - December 4th, 2026</h3>
   <ul>
     <li>Releasing the beta updates onto the stable branch</li>

@@ -29,6 +29,7 @@ import { initFullWidthTable } from "./modules/games/fullWidthTable";
 import { cleanupSteamTags, initSteamTags } from "./modules/games/steamTags";
 import { startGameRows, stopGameRows } from "./lib/gameRows";
 import { ensureIcons } from "./assets/icons";
+import { initFooterFix } from "./lib/footerFix";
 
 const ONE_DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -120,6 +121,7 @@ function init(): void {
 
   runModule("getUserName", getUserName);
   runModule("cleanupOldListBackups", cleanupOldListBackups);
+  runModule("footerFix", initFooterFix);
 }
 function initEachPage(): void {
   if (document.body.dataset.blaeoPlusInitialized === "true") {
