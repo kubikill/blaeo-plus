@@ -96,7 +96,7 @@ body.bp-mobile-comment-layout {
   }
   @media (min-width: 700px) {
     display: table-cell;
-    width: 140px;
+    width: 160px;
     text-align: right;
   }
 }
@@ -533,4 +533,21 @@ div.multiselect > ul.options {
 
 .hltb-column {
   text-align: center;
+}
+
+tfoot.bp-totals {
+  font-weight: 700;
+}
+
+div.bp-totals {
+  clear: both;
+  margin: 20px 0;
+  border-top: 1px solid #ddd;
+
+  dl {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 32px;
+    margin: 0;
+  }
 }

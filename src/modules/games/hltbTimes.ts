@@ -16,11 +16,9 @@ const HLTB_COLUMNS = [
   { option: "100%", field: "everything", label: "100%", header: "TTB 100%" },
 ] as const;
 
-type HltbColumn = (typeof HLTB_COLUMNS)[number];
+export type HltbColumn = (typeof HLTB_COLUMNS)[number];
 
-function getEnabledColumns(): HltbColumn[] {
-  return HLTB_COLUMNS.filter((column) => options.modules.games.hltbIntegration.displayColumns[column.option]);
-}
+export let enabledColumns: HltbColumn[] = [];
 
 function reportsTitle(game: HltbGame, field: HltbTimeField): string {
   return `based on ${game[`${field}Count`] ?? 0} report(s)`;
@@ -28,15 +26,14 @@ function reportsTitle(game: HltbGame, field: HltbTimeField): string {
 
 function getHltbTableHtml(steamId: number): string {
   const game = getHltbGame(steamId);
-  const columns = getEnabledColumns();
 
   if (!game) {
     const sortValue = isExcludedGame(steamId) ? -2 : -1;
-    return columns.map(() => `<td class="text-right bp-hltb-element" data-value="${sortValue}">${getHltbStatus(steamId)}</td>`).join("");
+    return enabledColumns.map(() => `<td class="text-right bp-hltb-element" data-value="${sortValue}">${getHltbStatus(steamId)}</td>`).join("");
   }
 
   if (game.type.includes("sp")) {
-    return columns
+    return enabledColumns
       .map((column) => {
         const isMain = column.field === "main";
         return `<td class="text-right bp-hltb-element${isMain ? " bp-hltb-cell" : ""}" data-value="${game[column.field] ?? -1}" title="${reportsTitle(game, column.field)}">${isMain && game.endless ? infinityIcon : ""}${formatHltbTime(steamId, column.field)}</td>`;
@@ -44,15 +41,15 @@ function getHltbTableHtml(steamId: number): string {
       .join("");
   }
 
-  if (columns.length === 0) {
+  if (enabledColumns.length === 0) {
     return "";
   }
 
   const modes = getHltbModes(game).map(({ field, label }) => `<span title="${reportsTitle(game, field)}">${label}: ${formatHltbTime(steamId, field)}</span>`);
 
-  const sortPlaceholders = `<td class="bp-hltb-element" style="display: none" data-value="-1"></td>`.repeat(columns.length - 1);
+  const sortPlaceholders = `<td class="bp-hltb-element" style="display: none" data-value="-1"></td>`.repeat(enabledColumns.length - 1);
 
-  return `<td class="text-center bp-hltb-element" colspan="${columns.length}" data-value="${game.mp ?? -1}">${modes.join(" ")}</td>${sortPlaceholders}`;
+  return `<td class="text-center bp-hltb-element" colspan="${enabledColumns.length}" data-value="${game.mp ?? -1}">${modes.join(" ")}</td>${sortPlaceholders}`;
 }
 
 function getHltbTableOneColumnHtml(steamId: number): string {
@@ -64,7 +61,7 @@ function getHltbTableOneColumnHtml(steamId: number): string {
   } else if (game.type.includes("sp")) {
     html += game.endless ? infinityIcon : "";
 
-    for (let column of getEnabledColumns()) {
+    for (let column of enabledColumns) {
       html += `<div class="bp-hltb-element bp-hltb-one-column" title="${reportsTitle(game, column.field)}"><span class="bp-hltb-one-column-label">${column.label}:</span> ${formatHltbTime(steamId, column.field)}</div>`;
     }
   } else {
@@ -83,7 +80,7 @@ function getHltbListHtml(steamId: number): string {
   if (!game) {
     html += `<div class="bp-hltb-element">${getHltbStatus(steamId)}</div>`;
   } else if (game.type.includes("sp")) {
-    for (let column of getEnabledColumns()) {
+    for (let column of enabledColumns) {
       const endlessIcon = column.field === "main" && game.endless ? infinityIcon : "";
       html += `<div class="bp-hltb-element" title="${reportsTitle(game, column.field)}">${endlessIcon} ${column.label}: ${formatHltbTime(steamId, column.field)}</div>`;
     }
@@ -97,7 +94,7 @@ function getHltbListHtml(steamId: number): string {
 }
 
 function addTableHeaders(table: HTMLElement, headerRow: HTMLTableRowElement, oneColumnMode: boolean) {
-  const headers = oneColumnMode ? ["Time to beat"] : getEnabledColumns().map((column) => column.header);
+  const headers = oneColumnMode ? ["HLTB Time to beat"] : enabledColumns.map((column) => column.header);
 
   for (const header of headers) {
     insertSortableHeader(table, headerRow, "beforeend", "bp-hltb-element", header);
@@ -121,9 +118,7 @@ function setColumnWidths(colgroup: HTMLElement, headerRow: HTMLTableRowElement, 
   if (oneColumnMode) {
     html += `<col class="bp-hltb-element" style="width: 160px;">`;
   } else {
-    html += getEnabledColumns()
-      .map(() => `<col class="bp-hltb-element" style="width: ${columnWidth - 20}px;">`)
-      .join("");
+    html += enabledColumns.map(() => `<col class="bp-hltb-element" style="width: ${columnWidth - 20}px;">`).join("");
   }
 
   colgroup.innerHTML = html;
@@ -138,7 +133,9 @@ function getHltbLinkHtml(steamId: number): string {
 }
 
 export function initHltbTimes() {
-  const { oneColumnMode, addHltbLinks, reportButtons } = options.modules.games.hltbIntegration;
+  const { displayColumns, oneColumnMode, addHltbLinks, reportButtons } = options.modules.games.hltbIntegration;
+  enabledColumns = HLTB_COLUMNS.filter((column) => displayColumns[column.option]);
+
   const queryList: QueryGame[] = [];
 
   registerGameDecorator({
@@ -196,5 +193,6 @@ export function initHltbTimes() {
 }
 
 export function cleanupHltbTimes() {
+  enabledColumns = [];
   removeAllNodesIfExist("#games .bp-hltb-element, #main .bp-hltb-element");
 }

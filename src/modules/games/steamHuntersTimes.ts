@@ -31,7 +31,7 @@ export function initSteamHuntersTimes() {
       const headerRow = container.querySelector("tr");
 
       if (type === "table" && headerRow) {
-        insertSortableHeader(container, headerRow, "beforeend", "bp-steamhunters-element", "SH median");
+        insertSortableHeader(container, headerRow, "beforeend", "bp-steamhunters-element", "SH 100% ach. median");
         container.querySelector("colgroup")?.insertAdjacentHTML("beforeend", `<col class="bp-steamhunters-element" style="width: 110px">`);
       }
     },
@@ -53,7 +53,7 @@ export function initSteamHuntersTimes() {
       }
 
       return {
-        times: `<div class="bp-steamhunters-element" title="${title}">SH: ${time}</div>`,
+        times: `<div class="bp-steamhunters-element" title="${title}">SH 100%: ${time}</div>`,
         links: addLinks ? getLinkHtml(steamId, "bp-steamhunters-element") : "",
       };
     },

@@ -99,8 +99,35 @@ export function progressClass(progress: string | undefined): string {
   return (progress || "uncategorized").replaceAll(" ", "-");
 }
 
-export function formatDuration(seconds: number, sampleCount: number): string {
+export function formatDuration(seconds: number, sampleCount = Infinity): string {
   const countWarning = sampleCount <= 10 ? "!" : sampleCount <= 100 ? "~" : "";
 
   return `${countWarning}${Math.floor(seconds / 3600)}h ${Math.floor((seconds % 3600) / 60)}min`;
+}
+
+const MINUTES_PER_MONTH = 730 * 60;
+
+const LONG_DURATION_UNITS = [
+  { label: "y", minutes: 12 * MINUTES_PER_MONTH },
+  { label: "mo", minutes: MINUTES_PER_MONTH },
+  { label: "d", minutes: 24 * 60 },
+  { label: "h", minutes: 60 },
+  { label: "min", minutes: 1 },
+];
+
+export function formatLongDuration(seconds: number): string {
+  let remainingMinutes = Math.floor(seconds / 60);
+  const units = remainingMinutes < MINUTES_PER_MONTH ? LONG_DURATION_UNITS : LONG_DURATION_UNITS.slice(0, -1);
+  const parts: string[] = [];
+
+  for (const { label, minutes } of units) {
+    const amount = Math.floor(remainingMinutes / minutes);
+    remainingMinutes %= minutes;
+
+    if (amount > 0) {
+      parts.push(`${amount}${label}`);
+    }
+  }
+
+  return parts.join(" ") || "0h";
 }

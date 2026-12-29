@@ -6,6 +6,7 @@ import { initMobileMessageIcon, cleanupMobileMessageIcon } from "@/modules/heade
 import { cleanupOptionsMenu, initOptionsMenu } from "@/modules/options/menu";
 import { cleanupFilter, initFilter } from "@/modules/games/filter";
 import { cleanupHltbTimes, initHltbTimes } from "@/modules/games/hltbTimes";
+import { cleanupTotals, initTotals } from "@/modules/games/totals";
 import { addCommentPreview, cleanupCommentPreview } from "./modules/comments/commentPreview";
 import { initSaveLoad } from "./modules/newPost/saveLoad";
 import { syncExcludedGames } from "./lib/hltbService";
@@ -84,6 +85,7 @@ const PAGE_MODULES: PageModule[] = [
     init: () => initFilter(checkIfProgressPage(window.location.href)),
     cleanup: cleanupFilter,
   },
+  { name: "totals", enabled: () => games.other.totals, init: initTotals, cleanup: cleanupTotals },
   { name: "mobilePostLayout", enabled: () => posts.mobileLayout, init: initMobilePostLayout },
   { name: "mobileCommentLayout", enabled: () => comments.mobileLayout, init: initMobileCommentLayout },
   { name: "saveLoad", enabled: () => newPosts.saving, init: initSaveLoad },

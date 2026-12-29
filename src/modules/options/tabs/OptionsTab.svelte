@@ -244,6 +244,18 @@
 
     <h4>Other</h4>
 
+    <OptionsToggle id="bp-options-modules-games-other-totals" bind:boundValue={options.modules.games.other.totals}>
+      Show totals
+      {#snippet description()}
+        <div>
+          <p>
+            Shows total playtime, achievements, HLTB times and SteamHunters median times of all games on the current page.<br />
+            Totals update in real-time as filters are applied. HLTB and SteamHunters times require their integrations to be enabled.
+          </p>
+        </div>
+      {/snippet}
+    </OptionsToggle>
+
     <OptionsToggle id="bp-options-modules-games-other-bulk-remove-missing-games" bind:boundValue={options.modules.games.other.bulkRemoveMissingGames}>
       Add "bulk remove missing games" button
       {#snippet description()}

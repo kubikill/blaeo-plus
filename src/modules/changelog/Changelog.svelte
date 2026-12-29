@@ -1,4 +1,17 @@
 <div class="main">
+  <h3>v1.3.2 - December 29th, 2026</h3>
+  <ul>
+    <li>
+      Added totals to game lists
+      <ul>
+        <li>Shows total playtime, achievements, HLTB times and SteamHunters median times</li>
+        <li>Shown as the last row in table view, and below the games in list and grid views</li>
+        <li>Totals update in real-time as filters are applied</li>
+      </ul>
+    </li>
+    <li>Fixed column borders being drawn through MP/Co-op HLTB cells in table view on Firefox</li>
+    <li>Changed SH median labels to clarify that they're for 100% achievements completion</li>
+  </ul>
   <h3>v1.3.1 - December 22nd, 2026</h3>
   <ul>
     <li>Fix footer positioning issues on Firefox 162</li>

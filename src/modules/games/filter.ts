@@ -7,6 +7,7 @@ import { getGamesContainer } from "@/lib/waitUntilGamesContainerLoaded";
 import { removeAllNodesIfExist } from "@/lib/utilities";
 import { getSteamId } from "@/lib/gameTable";
 import { COMPATIBILITY_DEVICES } from "./compatibilityColumns";
+import { updateTotals } from "./totals";
 import { type FilterOption as FilterOptionFull, PROGRESSES, type Filters, type GameStats, type Progress } from "./filterTypes";
 
 type GameElement = HTMLTableRowElement | HTMLDivElement | HTMLLIElement;
@@ -195,7 +196,10 @@ export async function initFilter(isProgressPage: boolean) {
       showModesFilter: filterOptionsEnabled.modes && options.modules.games.hltbIntegration.enabled,
       showProtonDbFilter: filterOptionsEnabled.protonDbRatings && options.modules.games.protonDbIntegration.enabled,
       showSteamTagsFilter: filterOptionsEnabled.steamTags && options.modules.games.steamStoreIntegration.enabled,
-      onfilterschanged: (filters: Filters, shownProgresses: Record<Progress, boolean>) => runFilters(games, filters, shownProgresses, gamesContainer.container),
+      onfilterschanged: (filters: Filters, shownProgresses: Record<Progress, boolean>) => {
+        runFilters(games, filters, shownProgresses, gamesContainer.container);
+        updateTotals();
+      },
     },
   });
 }

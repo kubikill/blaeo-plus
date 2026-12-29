@@ -112,6 +112,7 @@ function insertParts(run: Run, game: HTMLElement, steamId: number, view: GameVie
     if (linux) anchorCell?.insertAdjacentHTML("afterend", linux);
     if (times) game.insertAdjacentHTML("beforeend", times);
     if (links) game.querySelector(".toolbar")?.insertAdjacentHTML("beforeend", links);
+    game.replaceWith(game); // fix firefox border drawing bug
   } else if (view === "list") {
     const linuxMedia = hasLinux ? `<div class="bp-linux-media">${linux}</div>` : "";
     const timesInfo = hasTimes ? `<div class="bp-list-hltb-info">${times}</div>` : "";

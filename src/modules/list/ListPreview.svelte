@@ -73,7 +73,7 @@
         <th></th>
         <th>Game</th>
         {#if timeSource === "steamhunters"}
-          <th class="hltb-column">SH median</th>
+          <th class="hltb-column">SH 100% ach. median</th>
         {:else}
           <th class="hltb-column">HLTB Main</th>
           <th class="hltb-column">HLTB Extra</th>

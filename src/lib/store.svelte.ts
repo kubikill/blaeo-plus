@@ -97,6 +97,7 @@ export const options = persisted(
             automaticHltb: true,
           },
           other: {
+            totals: true,
             bulkRemoveMissingGames: true,
             fullWidthTable: false,
           },

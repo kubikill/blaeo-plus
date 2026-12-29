@@ -78,6 +78,7 @@ type Options = {
         automaticHltb: boolean;
       };
       other: {
+        totals: boolean;
         fullWidthTable: boolean;
         bulkRemoveMissingGames: boolean;
       };
